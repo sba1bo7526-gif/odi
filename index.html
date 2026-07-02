@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>집중 타이머</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="rain-bg" aria-hidden="true"></div>
+
+  <header class="site-logo">
+    <img src="logo.png" alt="강원교육 로고">
+  </header>
+
+  <main class="card">
+    <p class="eyebrow">FOCUS TIMER</p>
+    <h1 class="brand">집중의 시간</h1>
+
+    <div class="timer-ring-wrap">
+      <svg class="timer-ring" viewBox="0 0 240 240">
+        <circle class="ring-track" cx="120" cy="120" r="108"></circle>
+        <circle class="ring-progress" cx="120" cy="120" r="108"></circle>
+      </svg>
+      <div class="timer-face">
+        <span class="time-display" id="timeDisplay">15:00</span>
+        <span class="status-label" id="statusLabel">준비됨</span>
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button class="preset-btn" data-minutes="15">15분</button>
+      <button class="preset-btn" data-minutes="30">30분</button>
+      <div class="custom-input">
+        <input type="number" id="customMinutes" min="1" max="180" placeholder="분">
+        <button class="preset-btn ghost" id="customStartBtn">설정</button>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <button class="control-btn primary" id="startPauseBtn" disabled>시작</button>
+      <button class="control-btn" id="resetBtn" disabled>초기화</button>
+    </div>
+
+    <div class="rain-control">
+      <button class="rain-toggle" id="rainToggle" aria-pressed="false">
+        <span class="rain-icon">☔</span>
+        <span id="rainToggleLabel">빗소리 끄기 상태</span>
+      </button>
+      <input type="range" id="rainVolume" min="0" max="100" value="55">
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
